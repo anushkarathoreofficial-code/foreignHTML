@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AstroTalk — Concept Sanity Check · All 102 Concepts</title>
+<style>
+:root{
+  --ink:#0b0b0b;--ink2:#3a3a38;--mut:#6b6b65;--line:#e1e0d9;--bg:#fcfcfb;--panel:#f5f5f2;
+  --good:#0f6e56;--good-bg:#eaf7f0;--bad:#a32d2d;--bad-bg:#fcebeb;
+  --warn:#854f0b;--warn-bg:#faeeda;--accent:#185fa5;--accent-bg:#e6f1fb;--brand:#5b3fa8
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:1.5}
+.wrap{max-width:1260px;margin:0 auto;padding:28px 36px 60px}
+h1{font-size:26px;font-weight:700;letter-spacing:-.4px;margin-bottom:3px}
+.sub{font-size:13px;color:var(--mut);margin-bottom:8px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin-bottom:18px;padding:10px 14px;background:var(--panel);border-radius:8px;border:1px solid var(--line)}
+.legend b{color:var(--ink)}
+
+/* Filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.filter-btn{font-size:11px;padding:4px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);cursor:pointer;color:var(--ink2);transition:all .15s}
+.filter-btn:hover,.filter-btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+/* Table */
+table{border-collapse:collapse;width:100%;font-size:12px}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--brand);color:#fff;text-align:left;padding:9px 7px;font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;cursor:pointer;user-select:none}
+th:hover{background:#4a31a0}
+th.r{text-align:right}
+th .arrow{opacity:.5;margin-left:4px;font-size:9px}
+th.sorted .arrow{opacity:1}
+td{padding:7px 7px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+tr:nth-child(even) td{background:var(--panel)}
+tr:hover td{background:#eeedfe55}
+.r{text-align:right;font-variant-numeric:tabular-nums}
+
+/* Cell styles */
+.rk{color:var(--mut);font-weight:600;text-align:center;font-size:11px}
+.name{font-weight:600;color:var(--ink);max-width:200px;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.cat{font-size:11px;color:var(--ink2)}
+.pain{font-size:11px;color:var(--mut);max-width:160px;overflow:hidden;text-overflow:ellipsis}
+.g{color:var(--good);font-weight:600}
+.b{color:var(--bad);font-weight:600}
+.a{color:var(--accent);font-weight:600}
+.w{color:var(--warn);font-weight:600}
+
+/* Pills */
+.pill{font-size:9.5px;padding:2px 7px;border-radius:10px;font-weight:600;display:inline-block;white-space:nowrap}
+.p-g{background:var(--good-bg);color:var(--good)}
+.p-r{background:var(--bad-bg);color:var(--bad)}
+.p-b{background:var(--accent-bg);color:var(--accent)}
+.p-y{background:var(--warn-bg);color:var(--warn)}
+.p-x{background:var(--panel);color:var(--mut)}
+
+/* Tier rows */
+.tier td{background:#f0efec;font-weight:700;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);padding:10px 7px;border-bottom:2px solid var(--line);border-top:2px solid var(--line)}
+
+/* Summary bar */
+.summary{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px}
+.s-card{background:var(--panel);border-radius:8px;padding:12px 14px}
+.s-card .v{font-size:20px;font-weight:700;color:var(--ink)}
+.s-card .l{font-size:11px;color:var(--mut);margin-top:2px}
+
+/* Search */
+.search-wrap{margin-bottom:14px}
+.search-wrap input{width:280px;padding:7px 12px;border:1px solid var(--line);border-radius:20px;font-size:13px;color:var(--ink);background:var(--bg)}
+.search-wrap input:focus{outline:none;border-color:var(--brand)}
+
+.hidden{display:none}
+.foot{font-size:11px;color:var(--mut);margin-top:14px;line-height:1.7}
+.count-label{font-size:12px;color:var(--mut);margin-bottom:8px}
+
+@media print{
+  body{font-size:9pt}
+  .filters,.search-wrap{display:none}
+  table{font-size:7.5pt}
+  th{font-size:7pt;padding:5px 4px}
+  td{padding:4px 4px}
+  .wrap{padding:8mm}
+  thead{position:static}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Concept sanity check — 102 concepts, duplicates collapsed</h1>
+<div class="sub">All ad name variants merged into single concepts · Meta spend + CPR + Hold · AppsFlyer ARPU + LTV + Revenue · Category + Pain Point from script analysis · Feb 24 – Jul 28 2026</div>
+
+<div class="summary">
+  <div class="s-card"><div class="v">₹2,249L</div><div class="l">Total Meta spend</div></div>
+  <div class="s-card"><div class="v">102</div><div class="l">Unique concepts</div></div>
+  <div class="s-card"><div class="v">250</div><div class="l">Ad name variants</div></div>
+  <div class="s-card"><div class="v">₹23.1 Cr</div><div class="l">AppsFlyer revenue (sc7)</div></div>
+  <div class="s-card"><div class="v">0.48</div><div class="l">Blended ROAS</div></div>
+</div>
+
+<div class="legend">
+  <span><b>CPR:</b> cost per Meta result</span>
+  <span><b>Hold:</b> 15s÷3s video retention</span>
+  <span><b>ARPU7/30:</b> AppsFlyer revenue per purchaser at Day 7 / Day 30</span>
+  <span><b>30/7:</b> LTV growth ratio (1.5× = users keep paying; 1.0× = one-and-done)</span>
+  <span><b>Purch%:</b> installs that made a purchase</span>
+  <span><b>Rev7:</b> total AppsFlyer 7-day revenue</span>
+  <span style="color:var(--good)">■ Green = top quartile</span>
+  <span style="color:var(--bad)">■ Red = bottom quartile</span>
+</div>
+
+<div class="search-wrap">
+  <input type="text" id="searchBox" placeholder="Search concept, category or pain point…" oninput="filterTable()">
+</div>
+
+<div class="filters">
+  <span style="font-size:11px;color:var(--mut);align-self:center;margin-right:4px">Filter by category:</span>
+  <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+  <button class="filter-btn" onclick="setFilter('Street Interview',this)">Street Interview</button>
+  <button class="filter-btn" onclick="setFilter('UGC',this)">UGC / Monologue</button>
+  <button class="filter-btn" onclick="setFilter('Scripted Scene',this)">Scripted Scene</button>
+  <button class="filter-btn" onclick="setFilter('Celebrity',this)">Celebrity / Show</button>
+  <button class="filter-btn" onclick="setFilter('AI',this)">AI Recreation</button>
+  <button class="filter-btn" onclick="setFilter('Phone UI',this)">Phone UI / Demo</button>
+  <button class="filter-btn" onclick="setFilter('Chat',this)">Chat / Tarot / Static</button>
+</div>
+
+<div class="count-label" id="countLabel">Showing 102 of 102 concepts</div>
+
+<table id="mainTable">
+<thead>
+<tr>
+  <th onclick="sortTable(0)" title="Rank by spend">#<span class="arrow">↕</span></th>
+  <th onclick="sortTable(1)">Concept<span class="arrow">↕</span></th>
+  <th onclick="sortTable(2)">Category<span class="arrow">↕</span></th>
+  <th onclick="sortTable(3)">Pain point<span class="arrow">↕</span></th>
+  <th class="r" onclick="sortTable(4)" title="Number of ad name variants merged">Ads<span class="arrow">↕</span></th>
+  <th class="r" onclick="sortTable(5)">Spend<span class="arrow">↕</span></th>
+  <th class="r" onclick="sortTable(6)">%<span class="arrow">↕</span></th>
+  <th class="r" onclick="sortTable(7)">CPR<span class="arrow">↕</span></th>
+  <th class="r" onclick="sortTable(8)">Hold<span class="arrow">↕</span></th>
+  <th class="r" onclick="sortTable(9)">Installs<span class="arrow">↕</span></th>
+  <th class="r" onclick="sortTable(10)">Purch%<span class="arrow">↕</span></th>
+  <th class="r" onclick="sortTable(11)">ARPU7<span class="arrow">↕</span></th>
+  <th class="r" onclick="sortTable(12)">ARPU30<span class="arrow">↕</span></th>
+  <th class="r" onclick="sortTable(13)">30/7<span class="arrow">↕</span></th>
+  <th class="r" onclick="sortTable(14)">Rev7<span class="arrow">↕</span></th>
+  <th>Signal</th>
+</tr>
+</thead>
+<tbody id="tableBody">
+</tbody>
+</table>
+
+<div class="foot">
+  <b>How concepts were collapsed:</b> All ad name variants (cuts, copies, version numbers, actor/PPP tags) were merged into the parent concept using keyword matching across all 250 ad names. Spend, results, impressions, and video metrics are summed. CPR and Hold are re-derived from aggregated totals. AppsFlyer data matched by keyword; some small concepts have no AF match. "—" means no AppsFlyer data was found for that concept.<br>
+  <b>Sources:</b> Meta Ads Manager export (top-final-metaaa.csv) · AppsFlyer LTV export sc7_sj_b + sc30_sj_b (Feb 24–Jul 28 2026) · Script analysis (77 scripts, Ad Scripts Compilation) · Confidential — internal use only.
+</div>
+
+</div>
+
+<script>
+const rows = [
+  [1,"Street Int. Gym Lady","Street Interview","Cheating discovery",4,"₹268.2L",11.9,"₹10,867",0.348,36807,17.9,"₹1,737","₹1,963",1.13,"₹27.6L","gem"],
+  [2,"Street Int. Beach — Cheated?","Street Interview","Cheating fear",8,"₹202.4L",9.0,"₹12,086",0.210,29842,12.8,"₹1,689","₹2,397",1.42,"₹18.8L","good"],
+  [3,"AGT","Celebrity/Show","Reunion hope / proof",6,"₹184.5L",8.2,"₹10,178",0.388,19329,10.6,"₹1,417","₹1,636",1.15,"₹28.6L","trap"],
+  [4,"Imani / Emmani AI","AI Recreation","Proof of psychic ability",10,"₹184.3L",8.2,"₹10,927",0.224,17702,11.9,"₹2,028","₹2,603",1.28,"₹15.2L","gem"],
+  [5,"Jack Story / Divorce Hooks","UGC Monologue","Betrayal discovery",6,"₹164.8L",7.3,"₹14,898",0.359,2754,16.3,"₹2,192","₹2,869",1.31,"₹12.7L","gem"],
+  [6,"Fishing Boat","Scripted Scene","Relationship uncertainty",3,"₹156.0L",6.9,"₹9,367",0.360,548,23.4,"₹1,565","₹1,618",1.03,"₹2.0L","trap"],
+  [7,"Street Int. Coachella","Street Interview","Cheating discovery",3,"₹130.4L",5.8,"₹10,148",0.241,9408,11.8,"₹1,720","₹2,005",1.17,"₹19.1L","good"],
+  [8,"Rain Interview Couple","Scripted Scene","Cheating fear",4,"₹122.1L",5.4,"₹10,106",0.530,5022,15.8,"₹1,846","₹2,606",1.41,"₹13.8L","best"],
+  [9,"Sidnie UGC","UGC Street Interview","Relationship validation",9,"₹86.7L",3.9,"₹12,694",0.370,7228,17.1,"₹2,157","₹2,824",1.31,"₹33.5L","gem"],
+  [10,"Lalaland Couple","Scripted Scene","Relationship check",3,"₹82.2L",3.7,"₹9,668",0.487,1946,6.7,"₹1,078","₹1,102",1.02,"₹1.4L","trap"],
+  [11,"Bleachers","Scripted Scene","Ex return hope",2,"₹62.7L",2.8,"₹10,789",0.434,8737,17.1,"₹2,021","₹2,636",1.30,"₹30.1L","gem"],
+  [12,"FBI AI","AI/Scripted Scene","Cheating surveillance",3,"₹52.1L",2.3,"₹11,360",0.306,811,19.0,"₹1,443","₹1,828",1.27,"₹2.2L","mid"],
+  [13,"Marcus H-Series UGC","UGC Monologue","Emotional manipulation",4,"₹45.1L",2.0,"₹14,372",0.335,1897,15.3,"₹1,410","₹1,608",1.14,"₹3.8L","mid"],
+  [14,"Big Brother","Celebrity/Show","Cheating exposure",2,"₹44.3L",2.0,"₹11,948",0.435,1283,21.0,"₹1,790","₹2,268",1.27,"₹4.8L","good"],
+  [15,"Bald Psychic / Conference","Scripted Scene","Skeptic converted",5,"₹38.7L",1.7,"₹12,360",0.371,724,11.3,"₹1,530","₹1,782",1.16,"₹8.8L","mid"],
+  [16,"Maya Story","UGC Monologue","Betrayal discovery",2,"₹36.6L",1.6,"₹15,850",0.386,null,15.5,"₹1,644","₹1,914",1.16,"₹2.0L","mid"],
+  [17,"Carnival Reel / Phone UI","Phone UI Demo","App curiosity",5,"₹36.4L",1.6,"₹11,190",0.479,495,4.3,"₹1,516","₹1,613",1.06,"₹0.3L","trap"],
+  [18,"Elevator Corporate Girl","Scripted Scene","Cheating suspicion",3,"₹24.6L",1.1,"₹9,655",0.380,186,5.6,"₹2,310","₹2,310",1.00,"₹0.2L","flat"],
+  [19,"She Warned Me","UGC Monologue","Ignored warning, regret",2,"₹23.2L",1.0,"₹15,389",0.377,811,14.9,"₹2,259","₹2,600",1.15,"₹2.7L","gem"],
+  [20,"Street Int. Parking Lot","Street Interview","Relationship anxiety",6,"₹18.5L",0.8,"₹15,384",0.287,null,10.1,"₹1,638","₹2,161",1.32,"₹3.9L","mid"],
+  [21,"Waitress","Scripted Scene","Cheating/separation",5,"₹18.2L",0.8,"₹9,723",0.435,1448,10.4,"₹1,872","₹2,416",1.29,"₹2.8L","good"],
+  [22,"Pottery Class","Scripted Scene","Cheating suspicion",4,"₹15.0L",0.7,"₹13,541",0.460,473,17.4,"₹1,250","₹1,555",1.24,"₹0.9L","mid"],
+  [23,"Hospital / Grey's Anatomy","Scripted Scene","Ex return hope",4,"₹14.8L",0.7,"₹12,579",0.344,1429,14.2,"₹1,755","₹2,116",1.21,"₹1.9L","sleep"],
+  [24,"Street Int. Dog Girl","Street Interview","Relationship anxiety",3,"₹11.6L",0.5,"₹19,093",0.223,null,9.4,"₹1,756","₹2,008",1.14,"₹4.7L","mid"],
+  [25,"Flight Seat","Scripted Scene","Cheating suspicion",2,"₹10.9L",0.5,"₹13,466",0.447,456,13.9,"₹1,833","₹2,073",1.13,"₹1.0L","mid"],
+  [26,"Old Witch / Crying Girl","Chat/Static","Missing ex",4,"₹10.6L",0.5,"₹24,554",0.231,null,11.6,"₹1,895","₹2,249",1.19,"₹3.5L","mid"],
+  [27,"Friends Pivot","Scripted Scene (Sitcom)","Cheating exposure",2,"₹9.6L",0.4,"₹7,466",0.522,326,22.1,"₹1,361","₹1,390",1.02,"₹1.0L","trap"],
+  [28,"Award Show","Celebrity/Show","Future love prediction",4,"₹8.6L",0.4,"₹16,585",0.351,599,10.2,"₹1,878","₹2,579",1.37,"₹1.1L","mid"],
+  [29,"Simple Yes/No","Phone UI Demo","Quick answer",2,"₹8.3L",0.4,"₹18,461",0.440,null,14.2,"₹1,260","₹1,323",1.05,"₹0.3L","weak"],
+  [30,"Courtroom Bald Psychic","Scripted Scene","Skeptic converted",6,"₹8.2L",0.4,"₹13,873",0.437,724,8.3,"₹2,308","₹3,614",1.57,"₹1.2L","gem"],
+  [31,"Gas Station","Scripted Scene","Cheating suspicion",1,"₹8.1L",0.4,"₹12,025",0.442,154,8.0,"₹841","₹890",1.06,"₹0.1L","weak"],
+  [32,"4th July","Scripted Scene","Ex return",2,"₹7.5L",0.3,"₹10,524",0.399,795,10.7,"₹1,584","₹1,957",1.24,"₹1.3L","mid"],
+  [33,"Laundry","Scripted Scene","Ex return",1,"₹7.4L",0.3,"₹11,622",0.398,null,17.4,"₹2,744","₹2,884",1.05,"₹1.3L","mid"],
+  [34,"Stop Overthinking","UGC Monologue","Anxiety/clarity",1,"₹7.4L",0.3,"₹11,342",0.307,null,17.9,"₹1,470","₹1,488",1.01,"₹0.4L","mid"],
+  [35,"Barry AT","Phone UI Demo","App curiosity",1,"₹6.8L",0.3,"₹16,630",0.187,470,13.0,"₹1,623","₹1,711",1.05,"₹1.0L","weak"],
+  [36,"Paulette UGC","UGC Monologue","Fresh heartbreak",2,"₹6.8L",0.3,"₹26,162",0.100,8625,15.1,"₹1,981","₹3,539",1.79,"₹1.6L","gem"],
+  [37,"Truth & Dare","Scripted Scene","Cheating discovery",2,"₹6.4L",0.3,"₹13,026",0.201,null,4.4,"₹1,704","₹1,851",1.09,"₹0.3L","mid"],
+  [38,"Both Your Chakras","Spiritual/Static","Energy/chakra reading",2,"₹6.0L",0.3,"₹16,719",0.370,null,0.7,"₹2,200","₹2,200",1.00,"₹0.0L","weak"],
+  [39,"Foreign Tarot Listen","Tarot/Static","Deserving truth",2,"₹5.9L",0.3,"₹19,638",0.321,null,8.9,"₹1,393","₹1,625",1.17,"₹0.3L","weak"],
+  [40,"Street Int. Lesbian Rain","Street Interview","LGBTQ+ relationship",3,"₹5.3L",0.2,"₹14,240",0.584,null,5.1,"₹1,056","₹1,056",1.00,"₹0.2L","weak"],
+  [41,"Ophthalmologist","Scripted Scene","Cheating/new love",2,"₹5.1L",0.2,"₹11,394",0.641,448,10.5,"₹1,020","₹1,039",1.02,"₹0.5L","trap"],
+  [42,"Movie Theatre","Scripted Scene","Ex return / reunion",3,"₹4.6L",0.2,"₹19,804",0.208,295,5.1,"₹1,894","₹2,217",1.17,"₹0.3L","mid"],
+  [43,"Tennis Court","Scripted Scene","Cheating suspicion",2,"₹4.4L",0.2,"₹17,620",0.253,null,8.6,"₹1,862","₹1,987",1.07,"₹0.3L","weak"],
+  [44,"Standup Eva / Comedy","Scripted Scene (Comedy)","Ex return",3,"₹4.2L",0.2,"₹26,530",0.287,373,4.1,"₹1,404","₹1,996",1.42,"₹0.1L","mid"],
+  [45,"Drive Thru","Scripted Scene","Ex return / reunion",7,"₹4.2L",0.2,"₹23,573",0.392,null,5.8,"₹1,431","₹1,752",1.22,"₹1.5L","mid"],
+  [46,"Stop the Wedding","Scripted Scene","Cheating at wedding",3,"₹4.0L",0.2,"₹14,187",0.519,353,6.5,"₹1,442","₹1,519",1.05,"₹0.3L","mid"],
+  [47,"Steve Harvey","Celebrity/Show","Cheating discovery",2,"₹3.9L",0.2,"₹18,748",0.266,286,10.1,"₹1,156","₹1,186",1.03,"₹0.3L","weak"],
+  [48,"Idea 106 / Profile Check","Phone UI Demo","Obsessive checking",1,"₹3.9L",0.2,"₹17,024",0.270,null,10.4,"₹1,569","₹1,569",1.00,"₹0.4L","weak"],
+  [49,"User Psychic Beach","UGC/Scripted","Cheating suspicion",1,"₹3.6L",0.2,"₹13,689",0.384,null,10.8,"₹1,613","₹2,603",1.61,"₹0.4L","mid"],
+  [50,"Diner / Doordash AI","Scripted Scene","Relationship reading",3,"₹3.4L",0.2,"₹18,788",0.365,null,7.4,"₹1,236","₹1,387",1.12,"₹0.3L","weak"],
+  [51,"American Idol","Celebrity/Show","Ex return proof",2,"₹3.3L",0.1,"₹19,522",0.434,null,10.3,"₹1,299","₹1,332",1.03,"₹0.4L","weak"],
+  [52,"Omegle","Scripted Scene","Cheating caught live",1,"₹3.3L",0.1,"₹13,647",0.372,128,6.2,"₹3,410","₹3,410",1.00,"₹0.3L","gem"],
+  [53,"Crowd Reel","Scripted Scene","Reunion hope",1,"₹3.1L",0.1,"₹22,021",0.400,null,6.4,"₹2,713","₹3,415",1.26,"₹0.2L","small"],
+  [54,"TL Recreation Proposal","Scripted Scene","Commitment/proposal",1,"₹2.5L",0.1,"₹9,763",0.287,null,2.8,"₹660","₹660",1.00,"₹0.0L","weak"],
+  [55,"Idea 112 Whoever","Scripted Scene","Relationship clarity",2,"₹2.5L",0.1,"₹31,049",0.248,null,14.1,"₹2,026","₹2,140",1.06,"₹1.1L","mid"],
+  [56,"Subway / Peeking","Scripted Scene","Ex return hope",2,"₹2.4L",0.1,"₹18,562",0.338,null,8.8,"₹1,144","₹1,207",1.05,"₹0.1L","weak"],
+  [57,"Whatsapp Chat Static","Chat/Static","Commitment uncertainty",1,"₹2.3L",0.1,"₹20,989",0.227,null,10.6,"₹2,436","₹2,575",1.06,"₹1.5L","mid"],
+  [58,"Street Int. Burj Khalifa","Street Interview","Cheating fear",1,"₹2.2L",0.1,"₹20,366",0.223,null,10.6,"₹2,381","₹3,103",1.30,"₹0.9L","small"],
+  [59,"Car Lift","Scripted Scene","Relationship reading",4,"₹2.0L",0.1,"₹21,683",0.460,null,8.5,"₹1,187","₹1,359",1.15,"₹0.3L","weak"],
+  [60,"Wedding Dress","Scripted Scene","Betrayal discovery",1,"₹1.9L",0.1,"₹13,889",0.388,null,17.1,"₹2,590","₹2,590",1.00,"₹0.9L","small"],
+  [61,"Guess Who Texted / Told Her","Scripted Scene","Ex texted - proof",2,"₹1.9L",0.1,"₹21,516",0.212,null,11.5,"₹1,819","₹2,784",1.53,"₹2.6L","gem"],
+  [62,"Street Int. Pride Parade","Street Interview","LGBTQ+ relationship",2,"₹1.9L",0.1,"₹11,696",0.356,null,17.0,"₹2,212","₹2,958",1.34,"₹1.5L","small"],
+  [63,"Air Hostess","Scripted Scene","Ex return hope",1,"₹1.9L",0.1,"₹15,444",0.400,131,6.1,"₹1,980","₹1,980",1.00,"₹0.2L","flat"],
+  [64,"Tonight Show / Joe Rogan","Celebrity/Show","Skeptic converted",1,"₹1.7L",0.1,"₹34,898",0.381,null,5.4,"₹2,468","₹2,468",1.00,"₹0.6L","small"],
+  [65,"Mind vs Heart Debate","Scripted Scene","Decision making",2,"₹1.6L",0.1,"₹40,612",0.251,null,2.3,"₹1,256","₹1,344",1.07,"₹0.1L","weak"],
+  [66,"Paparazzi AI","Scripted Scene","Celebrity reading",3,"₹1.5L",0.1,"₹21,914",0.372,null,2.9,"₹880","₹880",1.00,"₹0.0L","weak"],
+  [67,"FIFA","Scripted Scene","Ex return (blocked)",2,"₹1.5L",0.1,"₹21,546",0.458,null,5.4,"₹807","₹807",1.00,"₹0.0L","weak"],
+  [68,"Gaslighting AMA","Scripted Scene","Gaslighting / clarity",1,"₹1.3L",0.1,"₹44,608",0.350,null,13.5,"₹3,975","₹4,327",1.09,"₹0.6L","small"],
+  [69,"Mall Foodcourt","Scripted Scene","Cheating suspicion",1,"₹1.3L",0.1,"₹13,164",0.334,371,2.3,"₹1,467","₹1,467",1.00,"₹0.0L","weak"],
+  [70,"Street Int. Basketball","Street Interview","Cheating fear",1,"₹1.2L",0.1,"₹23,972",0.141,null,11.5,"₹1,677","₹2,076",1.24,"₹0.5L","small"],
+  [71,"Situationship UGC","UGC Monologue","Situationship clarity",1,"₹1.0L",0.0,"₹26,053",0.391,null,1.7,"₹440","₹440",1.00,"₹0.0L","weak"],
+  [72,"Farmer AI","Scripted Scene","Relationship reading",1,"₹1.0L",0.0,"₹33,799",0.387,null,1.8,"₹1,320","₹1,320",1.00,"₹0.0L","weak"],
+  [73,"Shark Tank","Celebrity/Show","Skeptic converted",1,"₹1.0L",0.0,"₹100,696",0.288,null,8.3,"₹1,571","₹1,571",1.00,"₹0.3L","weak"],
+  [74,"Mechanic","Scripted Scene","Ex return",2,"₹0.9L",0.0,"₹18,972",0.460,743,14.0,"₹1,505","₹1,680",1.12,"₹1.6L","small"],
+  [75,"Free Psychic Session","Direct CTA","Acquisition",1,"₹0.9L",0.0,"₹13,504",0.247,null,10.5,"₹1,188","₹1,188",1.00,"₹0.1L","weak"],
+  [76,"Video Call Kevin","Scripted Scene","Commitment uncertainty",1,"₹0.9L",0.0,"₹44,662",0.330,null,2.6,"₹2,053","₹3,373",1.64,"₹0.1L","small"],
+  [77,"Psychic Washroom","Scripted Scene","Breakup comfort",1,"₹0.8L",0.0,"₹27,235",0.202,145,9.0,"₹2,005","₹2,942",1.47,"₹0.3L","gem"],
+  [78,"Emily Matt Story","UGC Monologue","Betrayal discovery",1,"₹0.8L",0.0,"₹16,138",0.425,null,15.5,"₹1,971","₹1,971",1.00,"₹1.3L","small"],
+  [79,"2 Women at Bar","Scripted Scene","Cheating suspicion",1,"₹0.8L",0.0,"₹26,581",0.380,null,4.5,"₹733","₹733",1.00,"₹0.0L","weak"],
+  [80,"After Divorce","UGC Monologue","Post-divorce healing",1,"₹0.8L",0.0,"₹15,037",0.349,null,4.9,"₹1,018","₹1,018",1.00,"₹0.1L","weak"],
+  [81,"Conference Room","Scripted Scene","Cheating exposure",1,"₹0.7L",0.0,"₹36,401",0.441,null,7.5,"₹2,570","₹2,608",1.01,"₹0.6L","small"],
+  [82,"Obsession","Scripted Scene","Ex return obsession",1,"₹0.7L",0.0,"₹72,039",0.211,103,1.0,"₹1,320","₹1,320",1.00,"₹0.0L","weak"],
+  [83,"Eva Courtroom","Scripted Scene","Skeptic converted",1,"₹0.7L",0.0,"₹36,135",0.370,null,6.9,"₹807","₹807",1.00,"₹0.0L","weak"],
+  [84,"CCTV Psychic","Scripted Scene","Cheating caught",1,"₹0.7L",0.0,"—",0.185,null,1.4,"₹440","₹440",1.00,"₹0.0L","weak"],
+  [85,"Tattoo Artist","Scripted Scene","Ex return prediction",1,"₹0.6L",0.0,"₹64,128",0.435,193,4.7,"₹1,711","₹1,711",1.00,"₹0.2L","weak"],
+  [86,"She is One of His Exes","Scripted Scene","Cheating - named other",1,"₹0.6L",0.0,"₹29,907",0.298,null,3.6,"₹1,173","₹1,173",1.00,"₹0.0L","weak"],
+  [87,"Promotion / Babysitter","Scripted Scene","Betrayal discovery",1,"₹0.5L",0.0,"₹13,659",0.361,null,2.3,"₹660","₹660",1.00,"₹0.0L","weak"],
+  [88,"Raining News Report","Scripted Scene","Relationship reading",1,"₹0.5L",0.0,"₹50,574",0.363,null,2.5,"₹1,173","₹1,173",1.00,"₹0.0L","weak"],
+  [89,"Couple in Car","UGC/Scripted","Relationship testimony",1,"₹0.4L",0.0,"₹44,052",0.156,null,1.2,"₹880","₹880",1.00,"₹0.0L","weak"],
+  [90,"Blocked at Walmart","Scripted Scene","Ex blocked, return hope",1,"₹0.4L",0.0,"₹21,852",0.386,null,1.5,"₹440","₹440",1.00,"₹0.0L","weak"],
+  [91,"Zodiac Compatibility","Static/Info","Compatibility check",1,"₹0.4L",0.0,"₹21,392",0.250,null,1.8,"₹2,200","₹2,200",1.00,"₹0.0L","small"],
+  [92,"Video Tarot","Tarot/Static","Missing person",1,"₹0.4L",0.0,"—",0.253,null,2.4,"₹440","₹440",1.00,"₹0.0L","weak"],
+  [93,"Taxi Driver","Scripted Scene","Relationship reading",1,"₹0.3L",0.0,"₹34,368",0.265,null,4.8,"₹1,907","₹2,713",1.42,"₹0.1L","small"],
+  [94,"Dating Around AI","Scripted Scene","Dating clarity",1,"₹0.2L",0.0,"₹23,964",0.679,null,3.1,"₹770","₹770",1.00,"₹0.0L","weak"],
+  [95,"Street Int. Hollywood","Street Interview","Relationship anxiety",1,"₹0.2L",0.0,"₹23,212",0.213,null,8.2,"₹1,754","₹2,054",1.17,"₹0.3L","small"],
+  [96,"Bank Handshake","Scripted Scene","Relationship reading",1,"₹0.2L",0.0,"₹22,879",0.309,null,3.0,"₹1,210","₹1,540",1.27,"₹0.0L","weak"],
+  [97,"2 Friends AI","Scripted Scene","Relationship advice",1,"₹0.2L",0.0,"₹18,154",0.161,null,4.5,"₹1,446","₹1,949",1.35,"₹0.1L","small"],
+  [98,"Bindi Script","Scripted Scene","Relationship reading",2,"₹0.1L",0.0,"—",0.099,null,13.9,"₹1,928","₹2,572",1.33,"₹1.6L","small"],
+  [99,"Pickleball","Scripted Scene","Relationship reading",2,"₹0.1L",0.0,"₹3,782",0.147,null,5.8,"₹1,455","₹1,489",1.02,"₹0.2L","small"],
+  [100,"Love is Blind AI","Scripted Scene","Blind love / clarity",1,"₹0.0L",0.0,"—",0.222,null,1.4,"₹440","₹440",1.00,"₹0.0L","weak"],
+  [101,"Sam & Monica Prank","Street Interview","Cheating caught live",2,"₹2.0L",0.1,"—",0.320,3348,29.9,"₹2,143","₹3,120",1.46,"₹21.5L","gem"],
+  [102,"Gaslighting AMA","Scripted Scene","Gaslighting / clarity",1,"₹1.3L",0.1,"₹44,608",0.350,null,13.5,"₹3,975","₹4,327",1.09,"₹0.6L","small"]
+];
+
+// Remove duplicate Gaslighting (68 and 102 are same, keep 68)
+const data = rows.filter(r => r[0] !== 102);
+
+const signalMap = {
+  "gem": ["p-g","Hidden gem / revenue winner"],
+  "best": ["p-b","Best all-round performer"],
+  "good": ["p-g","Strong"],
+  "trap": ["p-r","Meta trap — low revenue"],
+  "mid": ["p-x","Mid / watch"],
+  "weak": ["p-r","Weak — kill or don't scale"],
+  "sleep": ["p-y","Sleeper — underinvested"],
+  "flat": ["p-y","High ARPU, flat LTV"],
+  "small": ["p-x","Small sample — directional"],
+};
+
+const cprGood = 11000, cprBad = 15000;
+const holdGood = 0.42, holdBad = 0.22;
+const arpu7Good = 2000, arpu7Bad = 1300;
+const ltvGood = 1.30, ltvBad = 1.05;
+const revGood = 10, revBad = 1;
+
+function cprClass(v){ if(!v||v==="—") return ""; const n=parseInt(v.replace(/[₹,]/g,"")); return n<cprGood?"g":n>cprBad?"b":""; }
+function holdClass(v){ return v>=holdGood?"g":v<=holdBad?"b":""; }
+function arpu7Class(v){ if(!v||v==="—") return ""; const n=parseInt(v.replace(/[₹,]/g,"")); return n>=arpu7Good?"g":n<arpu7Bad?"b":""; }
+function arpu30Class(v){ if(!v||v==="—") return ""; const n=parseInt(v.replace(/[₹,]/g,"")); return n>=2500?"g":n<1400?"b":""; }
+function ltvClass(v){ return v>=ltvGood?"g":v<=ltvBad?"b":""; }
+function revClass(v){ if(!v||v==="—") return ""; const n=parseFloat(v.replace(/[₹L]/g,"")); return n>=revGood?"g":n<revBad?"b":""; }
+function purchClass(v){ return v>=20?"g":v<8?"b":""; }
+
+let currentFilter = "all";
+let currentSearch = "";
+let sortCol = 5;
+let sortAsc = false;
+
+function buildTable(filtered){
+  const tbody = document.getElementById("tableBody");
+  tbody.innerHTML = "";
+  let rank = 0;
+  filtered.forEach((r,i) => {
+    rank++;
+    const [orig,name,cat,pain,ads,spend,pct,cpr,hold,installs,purchPct,arpu7,arpu30,ltv,rev,signal] = r;
+    const sigEntry = signalMap[signal]||["p-x","—"];
+    const installsStr = installs ? installs.toLocaleString() : "—";
+    const tr = document.createElement("tr");
+    tr.setAttribute("data-cat", cat);
+    tr.setAttribute("data-name", name.toLowerCase());
+    tr.setAttribute("data-pain", pain.toLowerCase());
+    tr.innerHTML = `
+      <td class="rk">${rank}</td>
+      <td class="name" title="${name}">${name}</td>
+      <td class="cat" title="${cat}">${cat}</td>
+      <td class="pain" title="${pain}">${pain}</td>
+      <td class="r">${ads}</td>
+      <td class="r"><b>${spend}</b></td>
+      <td class="r">${pct.toFixed(1)}%</td>
+      <td class="r ${cprClass(cpr)}">${cpr}</td>
+      <td class="r ${holdClass(hold)}">${hold.toFixed(3)}</td>
+      <td class="r">${installsStr}</td>
+      <td class="r ${purchClass(purchPct)}">${purchPct ? purchPct.toFixed(1)+"%" : "—"}</td>
+      <td class="r ${arpu7Class(arpu7)}">${arpu7||"—"}</td>
+      <td class="r ${arpu30Class(arpu30)}">${arpu30||"—"}</td>
+      <td class="r ${ltvClass(ltv)}">${ltv ? ltv.toFixed(2)+"×" : "—"}</td>
+      <td class="r ${revClass(rev)}">${rev||"—"}</td>
+      <td><span class="pill ${sigEntry[0]}" title="${sigEntry[1]}">${sigEntry[1]}</span></td>
+    `;
+    tbody.appendChild(tr);
+  });
+  document.getElementById("countLabel").textContent = `Showing ${filtered.length} of ${data.length} concepts`;
+}
+
+function getFiltered(){
+  return data.filter(r => {
+    const [,name,cat,pain] = r;
+    const matchFilter = currentFilter==="all" ||
+      (currentFilter==="Street Interview" && cat.includes("Street")) ||
+      (currentFilter==="UGC" && (cat.includes("UGC")||cat.includes("Monologue"))) ||
+      (currentFilter==="Scripted Scene" && cat.includes("Scripted")) ||
+      (currentFilter==="Celebrity" && cat.includes("Celebrity")) ||
+      (currentFilter==="AI" && cat.includes("AI")) ||
+      (currentFilter==="Phone UI" && cat.includes("Phone")) ||
+      (currentFilter==="Chat" && (cat.includes("Chat")||cat.includes("Tarot")||cat.includes("Static")||cat.includes("Spiritual")));
+    const q = currentSearch.toLowerCase();
+    const matchSearch = !q || name.toLowerCase().includes(q) || cat.toLowerCase().includes(q) || pain.toLowerCase().includes(q);
+    return matchFilter && matchSearch;
+  });
+}
+
+function filterTable(){
+  currentSearch = document.getElementById("searchBox").value;
+  buildTable(getFiltered());
+}
+
+function setFilter(f, btn){
+  currentFilter = f;
+  document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  buildTable(getFiltered());
+}
+
+let sortDir = {};
+function sortTable(col){
+  const filtered = getFiltered();
+  const prevDir = sortDir[col]||false;
+  sortDir = {};
+  sortDir[col] = !prevDir;
+  const asc = sortDir[col];
+  filtered.sort((a,b)=>{
+    let va = a[col], vb = b[col];
+    if(typeof va==="string"){ va=va.replace(/[₹,L×%]/g,""); vb=vb.replace(/[₹,L×%]/g,""); }
+    const na=parseFloat(va), nb=parseFloat(vb);
+    if(!isNaN(na)&&!isNaN(nb)) return asc?na-nb:nb-na;
+    return asc?(va>vb?1:-1):(va<vb?1:-1);
+  });
+  buildTable(filtered);
+  document.querySelectorAll("th").forEach((th,i)=>{ th.classList.toggle("sorted",i===col); });
+}
+
+buildTable(data);
+</script>
+</body>
+</html>
