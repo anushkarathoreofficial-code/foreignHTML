@@ -2,386 +2,193 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AstroTalk — Concept Sanity Check · All 102 Concepts</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AstroTalk Creative Performance</title>
 <style>
 :root{
-  --ink:#0b0b0b;--ink2:#3a3a38;--mut:#6b6b65;--line:#e1e0d9;--bg:#fcfcfb;--panel:#f5f5f2;
-  --good:#0f6e56;--good-bg:#eaf7f0;--bad:#a32d2d;--bad-bg:#fcebeb;
-  --warn:#854f0b;--warn-bg:#faeeda;--accent:#185fa5;--accent-bg:#e6f1fb;--brand:#5b3fa8
+  --border:#e1e0d9;--border-strong:#c9c8bf;
+  --surface-1:#f5f5f2;--surface-2:#fcfcfb;
+  --text-primary:#0b0b0b;--text-secondary:#3a3a38;--text-muted:#6b6b65;
+  --bg:#fcfcfb;--accent:#5b3fa8;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:1.5}
-.wrap{max-width:1260px;margin:0 auto;padding:28px 36px 60px}
-h1{font-size:26px;font-weight:700;letter-spacing:-.4px;margin-bottom:3px}
-.sub{font-size:13px;color:var(--mut);margin-bottom:8px}
-.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin-bottom:18px;padding:10px 14px;background:var(--panel);border-radius:8px;border:1px solid var(--line)}
-.legend b{color:var(--ink)}
-
-/* Filters */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.filter-btn{font-size:11px;padding:4px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);cursor:pointer;color:var(--ink2);transition:all .15s}
-.filter-btn:hover,.filter-btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
-
-/* Table */
-table{border-collapse:collapse;width:100%;font-size:12px}
-thead{position:sticky;top:0;z-index:2}
-th{background:var(--brand);color:#fff;text-align:left;padding:9px 7px;font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;cursor:pointer;user-select:none}
-th:hover{background:#4a31a0}
-th.r{text-align:right}
-th .arrow{opacity:.5;margin-left:4px;font-size:9px}
-th.sorted .arrow{opacity:1}
-td{padding:7px 7px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
-tr:nth-child(even) td{background:var(--panel)}
-tr:hover td{background:#eeedfe55}
-.r{text-align:right;font-variant-numeric:tabular-nums}
-
-/* Cell styles */
-.rk{color:var(--mut);font-weight:600;text-align:center;font-size:11px}
-.name{font-weight:600;color:var(--ink);max-width:200px;overflow:hidden;text-overflow:ellipsis;font-size:12px}
-.cat{font-size:11px;color:var(--ink2)}
-.pain{font-size:11px;color:var(--mut);max-width:160px;overflow:hidden;text-overflow:ellipsis}
-.g{color:var(--good);font-weight:600}
-.b{color:var(--bad);font-weight:600}
-.a{color:var(--accent);font-weight:600}
-.w{color:var(--warn);font-weight:600}
-
-/* Pills */
-.pill{font-size:9.5px;padding:2px 7px;border-radius:10px;font-weight:600;display:inline-block;white-space:nowrap}
-.p-g{background:var(--good-bg);color:var(--good)}
-.p-r{background:var(--bad-bg);color:var(--bad)}
-.p-b{background:var(--accent-bg);color:var(--accent)}
-.p-y{background:var(--warn-bg);color:var(--warn)}
-.p-x{background:var(--panel);color:var(--mut)}
-
-/* Tier rows */
-.tier td{background:#f0efec;font-weight:700;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);padding:10px 7px;border-bottom:2px solid var(--line);border-top:2px solid var(--line)}
-
-/* Summary bar */
-.summary{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px}
-.s-card{background:var(--panel);border-radius:8px;padding:12px 14px}
-.s-card .v{font-size:20px;font-weight:700;color:var(--ink)}
-.s-card .l{font-size:11px;color:var(--mut);margin-top:2px}
-
-/* Search */
-.search-wrap{margin-bottom:14px}
-.search-wrap input{width:280px;padding:7px 12px;border:1px solid var(--line);border-radius:20px;font-size:13px;color:var(--ink);background:var(--bg)}
-.search-wrap input:focus{outline:none;border-color:var(--brand)}
-
-.hidden{display:none}
-.foot{font-size:11px;color:var(--mut);margin-top:14px;line-height:1.7}
-.count-label{font-size:12px;color:var(--mut);margin-bottom:8px}
-
-@media print{
-  body{font-size:9pt}
-  .filters,.search-wrap{display:none}
-  table{font-size:7.5pt}
-  th{font-size:7pt;padding:5px 4px}
-  td{padding:4px 4px}
-  .wrap{padding:8mm}
-  thead{position:static}
+@media (prefers-color-scheme: dark){
+  :root{
+    --border:#33322e;--border-strong:#47453f;
+    --surface-1:#1c1c1a;--surface-2:#141413;
+    --text-primary:#f2f1ec;--text-secondary:#c9c7bd;--text-muted:#8c8a80;
+    --bg:#0f0f0e;--accent:#8b6fd1;
+  }
 }
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text-primary)}
+.page{max-width:1600px;margin:0 auto;padding:20px 24px 60px}
+h1{font-size:20px;font-weight:700;letter-spacing:-.3px;margin:0 0 4px}
+.sub{font-size:12.5px;color:var(--text-muted);margin-bottom:16px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border-strong);margin-bottom:18px}
+.tab-btn{appearance:none;border:none;background:none;padding:9px 16px;font-size:13px;font-weight:600;color:var(--text-muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab-btn:hover{color:var(--text-primary)}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+iframe{width:100%;height:82vh;border:1px solid var(--border);border-radius:8px;background:#fff}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="page">
+<h1>AstroTalk Creative Performance</h1>
+<div class="sub">Meta spend by concept &middot; HSM ad-level matrix &middot; internal use only</div>
 
-<h1>Concept sanity check — 102 concepts, duplicates collapsed</h1>
-<div class="sub">All ad name variants merged into single concepts · Meta spend + CPR + Hold · AppsFlyer ARPU + LTV + Revenue · Category + Pain Point from script analysis · Feb 24 – Jul 28 2026</div>
-
-<div class="summary">
-  <div class="s-card"><div class="v">₹2,249L</div><div class="l">Total Meta spend</div></div>
-  <div class="s-card"><div class="v">102</div><div class="l">Unique concepts</div></div>
-  <div class="s-card"><div class="v">250</div><div class="l">Ad name variants</div></div>
-  <div class="s-card"><div class="v">₹23.1 Cr</div><div class="l">AppsFlyer revenue (sc7)</div></div>
-  <div class="s-card"><div class="v">0.48</div><div class="l">Blended ROAS</div></div>
+<div class="tabs">
+  <button class="tab-btn active" data-tab="concepts">Concepts by Spend</button>
+  <button class="tab-btn" data-tab="hsm">HSM Matrix</button>
 </div>
 
-<div class="legend">
-  <span><b>CPR:</b> cost per Meta result</span>
-  <span><b>Hold:</b> 15s÷3s video retention</span>
-  <span><b>ARPU7/30:</b> AppsFlyer revenue per purchaser at Day 7 / Day 30</span>
-  <span><b>30/7:</b> LTV growth ratio (1.5× = users keep paying; 1.0× = one-and-done)</span>
-  <span><b>Purch%:</b> installs that made a purchase</span>
-  <span><b>Rev7:</b> total AppsFlyer 7-day revenue</span>
-  <span style="color:var(--good)">■ Green = top quartile</span>
-  <span style="color:var(--bad)">■ Red = bottom quartile</span>
+<div class="tab-panel active" id="tab-concepts">
+
+<h2 class="sr-only">All 46 AstroTalk creative concepts ranked by Meta spend with Meta and AppsFlyer metrics</h2>
+<style>
+.r{display:grid;grid-template-columns:24px 150px 72px 38px 68px 52px 56px 52px 56px 56px 46px 50px;gap:0;font-size:11.5px;align-items:center;border-bottom:0.5px solid var(--border);min-height:28px}
+.r.hd{font-size:10px;font-weight:500;color:var(--text-muted);text-transform:uppercase;letter-spacing:.3px;border-bottom:1px solid var(--border-strong);min-height:26px;position:sticky;top:0;background:var(--surface-2);z-index:1}
+.r div{padding:3px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--text-secondary)}
+.r .nm{font-weight:500;color:var(--text-primary);font-size:12px}
+.r .rk{color:var(--text-muted);font-weight:500;text-align:right}
+.g{color:#0f6e56;font-weight:500}.b{color:#a32d2d;font-weight:500}.a{color:#185fa5;font-weight:500}
+.pill{font-size:9px;padding:1px 5px;border-radius:8px;font-weight:600;display:inline-block}
+.p-g{background:#eaf7f0;color:#0f6e56}.p-r{background:#fcebeb;color:#a32d2d}.p-b{background:#e6f1fb;color:#185fa5}.p-y{background:#faeeda;color:#854f0b}.p-x{background:var(--surface-1);color:var(--text-muted)}
+.bar-w{width:64px;height:8px;background:var(--surface-1);border-radius:4px;overflow:hidden;display:inline-block;vertical-align:middle}
+.bar-f{height:100%;border-radius:4px}
+.sec-label{font-size:10px;font-weight:500;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;padding:10px 4px 4px;grid-column:1/-1;border-bottom:0.5px solid var(--border)}
+</style>
+
+<div style="overflow-x:auto">
+<div style="min-width:680px">
+<div class="r hd">
+<div>#</div><div>Concept</div><div style="text-align:right">Spend</div><div style="text-align:right">Ads</div><div style="text-align:right">CPR</div><div style="text-align:right">Hold</div><div style="text-align:right">Installs</div><div style="text-align:right">Purch%</div><div style="text-align:right">ARPU7</div><div style="text-align:right">ARPU30</div><div style="text-align:right">30/7</div><div></div>
 </div>
 
-<div class="search-wrap">
-  <input type="text" id="searchBox" placeholder="Search concept, category or pain point…" oninput="filterTable()">
+<div class="r"><div style="grid-column:1/-1;padding:8px 4px 2px;font-size:10px;font-weight:500;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;border-bottom:none">Tier 1 &mdash; heavy spenders (&#8377;50L+)</div></div>
+
+<div class="r"><div class="rk">1</div><div class="nm">Street Interview</div><div class="n">&#8377;710L</div><div class="n">31</div><div class="n">&#8377;11,396</div><div class="n">0.291</div><div class="n">36,807</div><div class="n">13.5%</div><div class="n">&#8377;1,730</div><div class="n">&#8377;2,142</div><div class="n">1.24&times;</div><div><span class="pill p-y">workhorse</span></div></div>
+
+<div class="r"><div class="rk">2</div><div class="nm">AGT</div><div class="n">&#8377;185L</div><div class="n">6</div><div class="n g">&#8377;10,178</div><div class="n">0.388</div><div class="n">19,329</div><div class="n b">10.5%</div><div class="n b">&#8377;1,420</div><div class="n b">&#8377;1,639</div><div class="n b">1.15&times;</div><div><span class="pill p-r">spectacle trap</span></div></div>
+
+<div class="r"><div class="rk">3</div><div class="nm">Imani / Emmani AI</div><div class="n">&#8377;184L</div><div class="n">10</div><div class="n">&#8377;10,927</div><div class="n b">0.224</div><div class="n">17,702</div><div class="n g">20.2%</div><div class="n g">&#8377;2,474</div><div class="n g">&#8377;3,515</div><div class="n g">1.42&times;</div><div><span class="pill p-g">revenue king</span></div></div>
+
+<div class="r"><div class="rk">4</div><div class="nm">Fishing Boat</div><div class="n">&#8377;156L</div><div class="n">3</div><div class="n g">&#8377;9,367</div><div class="n">0.360</div><div class="n b">548</div><div class="n">23.4%</div><div class="n">&#8377;1,565</div><div class="n">&#8377;1,618</div><div class="n b">1.03&times;</div><div><span class="pill p-r">rev disaster</span></div></div>
+
+<div class="r"><div class="rk">5</div><div class="nm">Jack Story</div><div class="n">&#8377;153L</div><div class="n">3</div><div class="n b">&#8377;14,873</div><div class="n">0.357</div><div class="n">2,754</div><div class="n">17.3%</div><div class="n g">&#8377;2,355</div><div class="n g">&#8377;3,175</div><div class="n g">1.35&times;</div><div><span class="pill p-g">misunderstood</span></div></div>
+
+<div class="r"><div class="rk">6</div><div class="nm">Rain Interview Couple</div><div class="n">&#8377;122L</div><div class="n">4</div><div class="n g">&#8377;10,106</div><div class="n g">0.530</div><div class="n">5,022</div><div class="n">15.2%</div><div class="n">&#8377;1,830</div><div class="n g">&#8377;2,575</div><div class="n g">1.41&times;</div><div><span class="pill p-b">best ROAS</span></div></div>
+
+<div class="r"><div class="rk">7</div><div class="nm">Lalaland Couple</div><div class="n">&#8377;82L</div><div class="n">3</div><div class="n g">&#8377;9,668</div><div class="n g">0.487</div><div class="n">1,946</div><div class="n b">6.7%</div><div class="n b">&#8377;1,078</div><div class="n b">&#8377;1,102</div><div class="n b">1.02&times;</div><div><span class="pill p-r">Meta star, rev flop</span></div></div>
+
+<div class="r"><div class="rk">8</div><div class="nm">Bleachers</div><div class="n">&#8377;63L</div><div class="n">2</div><div class="n">&#8377;10,789</div><div class="n g">0.434</div><div class="n">8,737</div><div class="n">17.1%</div><div class="n g">&#8377;2,021</div><div class="n g">&#8377;2,636</div><div class="n">1.30&times;</div><div><span class="pill p-g">strong both</span></div></div>
+
+<div class="r"><div class="rk">9</div><div class="nm">FBI AI</div><div class="n">&#8377;52L</div><div class="n">3</div><div class="n">&#8377;11,360</div><div class="n">0.306</div><div class="n">811</div><div class="n">18.7%</div><div class="n">&#8377;1,443</div><div class="n">&#8377;1,828</div><div class="n">1.27&times;</div><div><span class="pill p-x">mid</span></div></div>
+
+<div class="r"><div style="grid-column:1/-1;padding:8px 4px 2px;font-size:10px;font-weight:500;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;border-bottom:none">Tier 2 &mdash; medium spenders (&#8377;10&ndash;50L)</div></div>
+
+<div class="r"><div class="rk">10</div><div class="nm">Marcus H5 UGC</div><div class="n">&#8377;45L</div><div class="n">4</div><div class="n b">&#8377;14,372</div><div class="n">0.335</div><div class="n">1,897</div><div class="n">14.1%</div><div class="n">&#8377;1,412</div><div class="n">&#8377;1,610</div><div class="n">1.14&times;</div><div><span class="pill p-x">mid</span></div></div>
+
+<div class="r"><div class="rk">11</div><div class="nm">Big Brother</div><div class="n">&#8377;44L</div><div class="n">2</div><div class="n">&#8377;11,948</div><div class="n g">0.435</div><div class="n">1,283</div><div class="n g">21.0%</div><div class="n">&#8377;1,790</div><div class="n">&#8377;2,268</div><div class="n">1.27&times;</div><div><span class="pill p-g">solid</span></div></div>
+
+<div class="r"><div class="rk">12</div><div class="nm">Carnival Reel</div><div class="n">&#8377;36L</div><div class="n">5</div><div class="n">&#8377;11,190</div><div class="n g">0.479</div><div class="n">495</div><div class="n b">4.0%</div><div class="n">&#8377;1,452</div><div class="n">&#8377;1,540</div><div class="n b">1.06&times;</div><div><span class="pill p-r">UI gimmick trap</span></div></div>
+
+<div class="r"><div class="rk">13</div><div class="nm">Conference Room</div><div class="n">&#8377;33L</div><div class="n">2</div><div class="n">&#8377;12,054</div><div class="n">0.378</div><div class="n">570</div><div class="n b">6.3%</div><div class="n g">&#8377;2,045</div><div class="n">&#8377;2,106</div><div class="n b">1.03&times;</div><div><span class="pill p-y">high ARPU, flat LTV</span></div></div>
+
+<div class="r"><div class="rk">14</div><div class="nm">Elevator Corporate</div><div class="n">&#8377;25L</div><div class="n">3</div><div class="n g">&#8377;9,655</div><div class="n">0.380</div><div class="n">186</div><div class="n b">4.3%</div><div class="n g">&#8377;2,310</div><div class="n">&#8377;2,310</div><div class="n b">1.00&times;</div><div><span class="pill p-y">one-and-done</span></div></div>
+
+<div class="r"><div class="rk">15</div><div class="nm">She Warned Me</div><div class="n">&#8377;23L</div><div class="n">2</div><div class="n b">&#8377;15,389</div><div class="n">0.377</div><div class="n">811</div><div class="n">14.9%</div><div class="n g">&#8377;2,259</div><div class="n g">&#8377;2,600</div><div class="n">1.15&times;</div><div><span class="pill p-g">underrated</span></div></div>
+
+<div class="r"><div class="rk">16</div><div class="nm">Waitress</div><div class="n">&#8377;18L</div><div class="n">5</div><div class="n g">&#8377;9,723</div><div class="n g">0.435</div><div class="n">1,448</div><div class="n">10.4%</div><div class="n">&#8377;1,872</div><div class="n">&#8377;2,416</div><div class="n">1.29&times;</div><div><span class="pill p-b">promising</span></div></div>
+
+<div class="r"><div class="rk">17</div><div class="nm">Pottery Class</div><div class="n">&#8377;15L</div><div class="n">4</div><div class="n b">&#8377;13,541</div><div class="n g">0.460</div><div class="n">473</div><div class="n">15.2%</div><div class="n">&#8377;1,275</div><div class="n">&#8377;1,576</div><div class="n">1.24&times;</div><div><span class="pill p-x">mid</span></div></div>
+
+<div class="r"><div class="rk">18</div><div class="nm">Hospital / Grey</div><div class="n">&#8377;15L</div><div class="n">4</div><div class="n">&#8377;12,579</div><div class="n">0.344</div><div class="n">1,429</div><div class="n">17.1%</div><div class="n">&#8377;1,728</div><div class="n">&#8377;2,137</div><div class="n">1.24&times;</div><div><span class="pill p-g">sleeper</span></div></div>
+
+<div class="r"><div class="rk">19</div><div class="nm">Flight Seat</div><div class="n">&#8377;11L</div><div class="n">2</div><div class="n b">&#8377;13,466</div><div class="n g">0.447</div><div class="n">456</div><div class="n">12.5%</div><div class="n">&#8377;1,815</div><div class="n">&#8377;2,047</div><div class="n">1.13&times;</div><div><span class="pill p-x">mid</span></div></div>
+
+<div class="r"><div class="rk">20</div><div class="nm">Friends Pivot</div><div class="n">&#8377;10L</div><div class="n">2</div><div class="n g">&#8377;7,466</div><div class="n g">0.522</div><div class="n">326</div><div class="n g">22.1%</div><div class="n b">&#8377;1,361</div><div class="n b">&#8377;1,390</div><div class="n b">1.02&times;</div><div><span class="pill p-r">#1 CPR, low rev</span></div></div>
+
+<div class="r"><div style="grid-column:1/-1;padding:8px 4px 2px;font-size:10px;font-weight:500;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;border-bottom:none">Tier 3 &mdash; small / test spenders (&lt;&#8377;10L)</div></div>
+
+<div class="r"><div class="rk">21</div><div class="nm">Award Show</div><div class="n">&#8377;9L</div><div class="n">4</div><div class="n b">&#8377;16,585</div><div class="n">0.351</div><div class="n">599</div><div class="n">10.2%</div><div class="n">&#8377;1,878</div><div class="n g">&#8377;2,579</div><div class="n g">1.37&times;</div><div><span class="pill p-y">high LTV, high CPR</span></div></div>
+
+<div class="r"><div class="rk">22</div><div class="nm">Courtroom Bald</div><div class="n">&#8377;8L</div><div class="n">6</div><div class="n b">&#8377;13,873</div><div class="n g">0.437</div><div class="n">724</div><div class="n">8.3%</div><div class="n g">&#8377;2,125</div><div class="n g">&#8377;3,257</div><div class="n g">1.53&times;</div><div><span class="pill p-g">hidden gem</span></div></div>
+
+<div class="r"><div class="rk">23</div><div class="nm">Gas Station</div><div class="n">&#8377;8L</div><div class="n">1</div><div class="n">&#8377;12,025</div><div class="n g">0.442</div><div class="n">154</div><div class="n">9.1%</div><div class="n g">&#8377;2,389</div><div class="n">&#8377;2,389</div><div class="n b">1.00&times;</div><div><span class="pill p-y">one-and-done</span></div></div>
+
+<div class="r"><div class="rk">24</div><div class="nm">4th July</div><div class="n">&#8377;7L</div><div class="n">2</div><div class="n">&#8377;10,524</div><div class="n">0.399</div><div class="n">795</div><div class="n">10.7%</div><div class="n">&#8377;1,584</div><div class="n">&#8377;1,957</div><div class="n">1.24&times;</div><div><span class="pill p-x">small sample</span></div></div>
+
+<div class="r"><div class="rk">25</div><div class="nm">Laundry</div><div class="n">&#8377;7L</div><div class="n">1</div><div class="n">&#8377;11,622</div><div class="n">0.398</div><div class="n">&mdash;</div><div class="n">&mdash;</div><div class="n">&mdash;</div><div class="n">&mdash;</div><div class="n">&mdash;</div><div><span class="pill p-x">no AF data</span></div></div>
+
+<div class="r"><div class="rk">26</div><div class="nm">Barry AT</div><div class="n">&#8377;7L</div><div class="n">1</div><div class="n b">&#8377;16,630</div><div class="n b">0.187</div><div class="n">470</div><div class="n">13.0%</div><div class="n">&#8377;1,623</div><div class="n">&#8377;1,711</div><div class="n b">1.05&times;</div><div><span class="pill p-r">weak</span></div></div>
+
+<div class="r"><div class="rk">27</div><div class="nm">Paulette UGC</div><div class="n">&#8377;7L</div><div class="n">2</div><div class="n b">&#8377;26,162</div><div class="n b">0.100</div><div class="n">8,625</div><div class="n g">23.7%</div><div class="n g">&#8377;2,301</div><div class="n g">&#8377;3,580</div><div class="n g">1.56&times;</div><div><span class="pill p-g">best LTV ever</span></div></div>
+
+<div class="r"><div class="rk">28</div><div class="nm">Ophthalmologist</div><div class="n">&#8377;5L</div><div class="n">2</div><div class="n">&#8377;11,394</div><div class="n g">0.641</div><div class="n">448</div><div class="n">10.5%</div><div class="n b">&#8377;1,020</div><div class="n b">&#8377;1,039</div><div class="n b">1.02&times;</div><div><span class="pill p-r">highest Hold, low rev</span></div></div>
+
+<div class="r"><div class="rk">29</div><div class="nm">Tennis Court</div><div class="n">&#8377;4L</div><div class="n">2</div><div class="n b">&#8377;17,620</div><div class="n b">0.253</div><div class="n">&mdash;</div><div class="n">&mdash;</div><div class="n">&mdash;</div><div class="n">&mdash;</div><div class="n">&mdash;</div><div><span class="pill p-r">weak</span></div></div>
+
+<div class="r"><div class="rk">30</div><div class="nm">Standup Eva</div><div class="n">&#8377;4L</div><div class="n">3</div><div class="n b">&#8377;26,530</div><div class="n b">0.287</div><div class="n">373</div><div class="n b">5.6%</div><div class="n">&#8377;1,901</div><div class="n">&#8377;2,155</div><div class="n">1.13&times;</div><div><span class="pill p-r">expensive</span></div></div>
+
+<div class="r"><div class="rk">31</div><div class="nm">Stop the Wedding</div><div class="n">&#8377;4L</div><div class="n">3</div><div class="n b">&#8377;14,187</div><div class="n g">0.519</div><div class="n">353</div><div class="n b">6.5%</div><div class="n">&#8377;1,442</div><div class="n">&#8377;1,519</div><div class="n b">1.05&times;</div><div><span class="pill p-r">high Hold, low value</span></div></div>
+
+<div class="r"><div class="rk">32</div><div class="nm">Steve Harvey</div><div class="n">&#8377;4L</div><div class="n">2</div><div class="n b">&#8377;18,748</div><div class="n b">0.266</div><div class="n">286</div><div class="n">10.1%</div><div class="n b">&#8377;1,156</div><div class="n b">&#8377;1,186</div><div class="n b">1.03&times;</div><div><span class="pill p-r">weak</span></div></div>
+
+<div class="r"><div class="rk">33</div><div class="nm">User Psychic Beach</div><div class="n">&#8377;4L</div><div class="n">1</div><div class="n b">&#8377;13,689</div><div class="n">0.384</div><div class="n">&mdash;</div><div class="n">&mdash;</div><div class="n">&mdash;</div><div class="n">&mdash;</div><div class="n">&mdash;</div><div><span class="pill p-x">no AF data</span></div></div>
+
+<div class="r"><div class="rk">34</div><div class="nm">Omegle</div><div class="n">&#8377;3L</div><div class="n">1</div><div class="n b">&#8377;13,647</div><div class="n">0.372</div><div class="n">128</div><div class="n b">6.2%</div><div class="n g">&#8377;3,410</div><div class="n g">&#8377;3,410</div><div class="n b">1.00&times;</div><div><span class="pill p-y">highest ARPU, tiny</span></div></div>
+
+<div class="r"><div class="rk">35</div><div class="nm">Sidnie UGC</div><div class="n">&#8377;3L</div><div class="n">4</div><div class="n b">&#8377;34,697</div><div class="n b">0.127</div><div class="n">7,228</div><div class="n">16.8%</div><div class="n g">&#8377;2,189</div><div class="n g">&#8377;2,801</div><div class="n g">1.28&times;</div><div><span class="pill p-g">&#8377;3L &rarr; &#8377;27L rev!</span></div></div>
+
+<div class="r"><div class="rk">36</div><div class="nm">Wedding</div><div class="n">&#8377;2L</div><div class="n">1</div><div class="n b">&#8377;13,889</div><div class="n">0.388</div><div class="n">&mdash;</div><div class="n">&mdash;</div><div class="n">&mdash;</div><div class="n">&mdash;</div><div class="n">&mdash;</div><div><span class="pill p-x">tiny</span></div></div>
+
+<div class="r"><div class="rk">37</div><div class="nm">Air Hostess</div><div class="n">&#8377;2L</div><div class="n">1</div><div class="n b">&#8377;15,444</div><div class="n">0.400</div><div class="n">131</div><div class="n b">6.1%</div><div class="n">&#8377;1,980</div><div class="n">&#8377;1,980</div><div class="n b">1.00&times;</div><div><span class="pill p-x">tiny</span></div></div>
+
+<div class="r"><div class="rk">38</div><div class="nm">Mall Foodcourt</div><div class="n">&#8377;1L</div><div class="n">1</div><div class="n b">&#8377;13,164</div><div class="n">0.334</div><div class="n">371</div><div class="n b">4.0%</div><div class="n b">&#8377;1,045</div><div class="n">&#8377;1,458</div><div class="n g">1.39&times;</div><div><span class="pill p-y">high LTV, low purch</span></div></div>
+
+<div class="r"><div class="rk">39</div><div class="nm">Mechanic</div><div class="n">&#8377;1L</div><div class="n">2</div><div class="n b">&#8377;18,972</div><div class="n g">0.460</div><div class="n">743</div><div class="n">14.0%</div><div class="n">&#8377;1,505</div><div class="n">&#8377;1,680</div><div class="n">1.12&times;</div><div><span class="pill p-x">tiny</span></div></div>
+
+<div class="r"><div class="rk">40</div><div class="nm">Psychic Washroom</div><div class="n">&#8377;1L</div><div class="n">1</div><div class="n b">&#8377;27,235</div><div class="n b">0.202</div><div class="n">145</div><div class="n">9.0%</div><div class="n g">&#8377;2,005</div><div class="n g">&#8377;2,942</div><div class="n g">1.47&times;</div><div><span class="pill p-g">hidden LTV gem</span></div></div>
+
+<div class="r"><div class="rk">41</div><div class="nm">Emily Matt Story</div><div class="n">&#8377;1L</div><div class="n">1</div><div class="n b">&#8377;16,138</div><div class="n g">0.425</div><div class="n">&mdash;</div><div class="n">&mdash;</div><div class="n">&mdash;</div><div class="n">&mdash;</div><div class="n">&mdash;</div><div><span class="pill p-x">no AF data</span></div></div>
+
+<div class="r"><div class="rk">42</div><div class="nm">Obsession</div><div class="n">&#8377;1L</div><div class="n">1</div><div class="n b">&#8377;72,039</div><div class="n b">0.211</div><div class="n">103</div><div class="n b">1.0%</div><div class="n b">&#8377;1,320</div><div class="n b">&#8377;1,320</div><div class="n b">1.00&times;</div><div><span class="pill p-r">worst CPR</span></div></div>
+
+<div class="r"><div class="rk">43</div><div class="nm">Movie Theatre</div><div class="n">&#8377;1L</div><div class="n">1</div><div class="n">&mdash;</div><div class="n b">0.208</div><div class="n">295</div><div class="n b">5.1%</div><div class="n">&#8377;1,894</div><div class="n">&#8377;2,217</div><div class="n">1.17&times;</div><div><span class="pill p-x">tiny</span></div></div>
+
+<div class="r"><div class="rk">44</div><div class="nm">Tattoo Artist</div><div class="n">&#8377;1L</div><div class="n">1</div><div class="n b">&#8377;64,128</div><div class="n g">0.435</div><div class="n">193</div><div class="n b">4.7%</div><div class="n">&#8377;1,711</div><div class="n">&#8377;1,711</div><div class="n b">1.00&times;</div><div><span class="pill p-x">tiny</span></div></div>
+
+<div class="r"><div class="rk">45</div><div class="nm">Cookout</div><div class="n">&#8377;1L</div><div class="n">1</div><div class="n b">&#8377;20,867</div><div class="n g">0.550</div><div class="n">89</div><div class="n b">3.4%</div><div class="n b">&#8377;1,320</div><div class="n">&#8377;1,907</div><div class="n g">1.44&times;</div><div><span class="pill p-y">high LTV, tiny</span></div></div>
+
+<div class="r"><div class="rk">46</div><div class="nm">Promotion/Babysitter</div><div class="n">&#8377;1L</div><div class="n">1</div><div class="n b">&#8377;13,659</div><div class="n">0.361</div><div class="n">&mdash;</div><div class="n">&mdash;</div><div class="n">&mdash;</div><div class="n">&mdash;</div><div class="n">&mdash;</div><div><span class="pill p-x">no AF data</span></div></div>
+
+</div>
 </div>
 
-<div class="filters">
-  <span style="font-size:11px;color:var(--mut);align-self:center;margin-right:4px">Filter by category:</span>
-  <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
-  <button class="filter-btn" onclick="setFilter('Street Interview',this)">Street Interview</button>
-  <button class="filter-btn" onclick="setFilter('UGC',this)">UGC / Monologue</button>
-  <button class="filter-btn" onclick="setFilter('Scripted Scene',this)">Scripted Scene</button>
-  <button class="filter-btn" onclick="setFilter('Celebrity',this)">Celebrity / Show</button>
-  <button class="filter-btn" onclick="setFilter('AI',this)">AI Recreation</button>
-  <button class="filter-btn" onclick="setFilter('Phone UI',this)">Phone UI / Demo</button>
-  <button class="filter-btn" onclick="setFilter('Chat',this)">Chat / Tarot / Static</button>
+<div style="font-size:11px;color:var(--text-muted);margin-top:10px;line-height:1.6">
+46 concepts &middot; 147 ads &middot; &#8377;2,078L total Meta spend &middot; Green = top quartile &middot; Red = bottom quartile &middot; 30/7 = Day 30 revenue &divide; Day 7 revenue (repeat purchase signal)
 </div>
 
-<div class="count-label" id="countLabel">Showing 102 of 102 concepts</div>
+</div>
 
-<table id="mainTable">
-<thead>
-<tr>
-  <th onclick="sortTable(0)" title="Rank by spend">#<span class="arrow">↕</span></th>
-  <th onclick="sortTable(1)">Concept<span class="arrow">↕</span></th>
-  <th onclick="sortTable(2)">Category<span class="arrow">↕</span></th>
-  <th onclick="sortTable(3)">Pain point<span class="arrow">↕</span></th>
-  <th class="r" onclick="sortTable(4)" title="Number of ad name variants merged">Ads<span class="arrow">↕</span></th>
-  <th class="r" onclick="sortTable(5)">Spend<span class="arrow">↕</span></th>
-  <th class="r" onclick="sortTable(6)">%<span class="arrow">↕</span></th>
-  <th class="r" onclick="sortTable(7)">CPR<span class="arrow">↕</span></th>
-  <th class="r" onclick="sortTable(8)">Hold<span class="arrow">↕</span></th>
-  <th class="r" onclick="sortTable(9)">Installs<span class="arrow">↕</span></th>
-  <th class="r" onclick="sortTable(10)">Purch%<span class="arrow">↕</span></th>
-  <th class="r" onclick="sortTable(11)">ARPU7<span class="arrow">↕</span></th>
-  <th class="r" onclick="sortTable(12)">ARPU30<span class="arrow">↕</span></th>
-  <th class="r" onclick="sortTable(13)">30/7<span class="arrow">↕</span></th>
-  <th class="r" onclick="sortTable(14)">Rev7<span class="arrow">↕</span></th>
-  <th>Signal</th>
-</tr>
-</thead>
-<tbody id="tableBody">
-</tbody>
-</table>
-
-<div class="foot">
-  <b>How concepts were collapsed:</b> All ad name variants (cuts, copies, version numbers, actor/PPP tags) were merged into the parent concept using keyword matching across all 250 ad names. Spend, results, impressions, and video metrics are summed. CPR and Hold are re-derived from aggregated totals. AppsFlyer data matched by keyword; some small concepts have no AF match. "—" means no AppsFlyer data was found for that concept.<br>
-  <b>Sources:</b> Meta Ads Manager export (top-final-metaaa.csv) · AppsFlyer LTV export sc7_sj_b + sc30_sj_b (Feb 24–Jul 28 2026) · Script analysis (77 scripts, Ad Scripts Compilation) · Confidential — internal use only.
+<div class="tab-panel" id="tab-hsm">
+<iframe src="hsm-matrix.html" title="HSM Matrix"></iframe>
 </div>
 
 </div>
 
 <script>
-const rows = [
-  [1,"Street Int. Gym Lady","Street Interview","Cheating discovery",4,"₹268.2L",11.9,"₹10,867",0.348,36807,17.9,"₹1,737","₹1,963",1.13,"₹27.6L","gem"],
-  [2,"Street Int. Beach — Cheated?","Street Interview","Cheating fear",8,"₹202.4L",9.0,"₹12,086",0.210,29842,12.8,"₹1,689","₹2,397",1.42,"₹18.8L","good"],
-  [3,"AGT","Celebrity/Show","Reunion hope / proof",6,"₹184.5L",8.2,"₹10,178",0.388,19329,10.6,"₹1,417","₹1,636",1.15,"₹28.6L","trap"],
-  [4,"Imani / Emmani AI","AI Recreation","Proof of psychic ability",10,"₹184.3L",8.2,"₹10,927",0.224,17702,11.9,"₹2,028","₹2,603",1.28,"₹15.2L","gem"],
-  [5,"Jack Story / Divorce Hooks","UGC Monologue","Betrayal discovery",6,"₹164.8L",7.3,"₹14,898",0.359,2754,16.3,"₹2,192","₹2,869",1.31,"₹12.7L","gem"],
-  [6,"Fishing Boat","Scripted Scene","Relationship uncertainty",3,"₹156.0L",6.9,"₹9,367",0.360,548,23.4,"₹1,565","₹1,618",1.03,"₹2.0L","trap"],
-  [7,"Street Int. Coachella","Street Interview","Cheating discovery",3,"₹130.4L",5.8,"₹10,148",0.241,9408,11.8,"₹1,720","₹2,005",1.17,"₹19.1L","good"],
-  [8,"Rain Interview Couple","Scripted Scene","Cheating fear",4,"₹122.1L",5.4,"₹10,106",0.530,5022,15.8,"₹1,846","₹2,606",1.41,"₹13.8L","best"],
-  [9,"Sidnie UGC","UGC Street Interview","Relationship validation",9,"₹86.7L",3.9,"₹12,694",0.370,7228,17.1,"₹2,157","₹2,824",1.31,"₹33.5L","gem"],
-  [10,"Lalaland Couple","Scripted Scene","Relationship check",3,"₹82.2L",3.7,"₹9,668",0.487,1946,6.7,"₹1,078","₹1,102",1.02,"₹1.4L","trap"],
-  [11,"Bleachers","Scripted Scene","Ex return hope",2,"₹62.7L",2.8,"₹10,789",0.434,8737,17.1,"₹2,021","₹2,636",1.30,"₹30.1L","gem"],
-  [12,"FBI AI","AI/Scripted Scene","Cheating surveillance",3,"₹52.1L",2.3,"₹11,360",0.306,811,19.0,"₹1,443","₹1,828",1.27,"₹2.2L","mid"],
-  [13,"Marcus H-Series UGC","UGC Monologue","Emotional manipulation",4,"₹45.1L",2.0,"₹14,372",0.335,1897,15.3,"₹1,410","₹1,608",1.14,"₹3.8L","mid"],
-  [14,"Big Brother","Celebrity/Show","Cheating exposure",2,"₹44.3L",2.0,"₹11,948",0.435,1283,21.0,"₹1,790","₹2,268",1.27,"₹4.8L","good"],
-  [15,"Bald Psychic / Conference","Scripted Scene","Skeptic converted",5,"₹38.7L",1.7,"₹12,360",0.371,724,11.3,"₹1,530","₹1,782",1.16,"₹8.8L","mid"],
-  [16,"Maya Story","UGC Monologue","Betrayal discovery",2,"₹36.6L",1.6,"₹15,850",0.386,null,15.5,"₹1,644","₹1,914",1.16,"₹2.0L","mid"],
-  [17,"Carnival Reel / Phone UI","Phone UI Demo","App curiosity",5,"₹36.4L",1.6,"₹11,190",0.479,495,4.3,"₹1,516","₹1,613",1.06,"₹0.3L","trap"],
-  [18,"Elevator Corporate Girl","Scripted Scene","Cheating suspicion",3,"₹24.6L",1.1,"₹9,655",0.380,186,5.6,"₹2,310","₹2,310",1.00,"₹0.2L","flat"],
-  [19,"She Warned Me","UGC Monologue","Ignored warning, regret",2,"₹23.2L",1.0,"₹15,389",0.377,811,14.9,"₹2,259","₹2,600",1.15,"₹2.7L","gem"],
-  [20,"Street Int. Parking Lot","Street Interview","Relationship anxiety",6,"₹18.5L",0.8,"₹15,384",0.287,null,10.1,"₹1,638","₹2,161",1.32,"₹3.9L","mid"],
-  [21,"Waitress","Scripted Scene","Cheating/separation",5,"₹18.2L",0.8,"₹9,723",0.435,1448,10.4,"₹1,872","₹2,416",1.29,"₹2.8L","good"],
-  [22,"Pottery Class","Scripted Scene","Cheating suspicion",4,"₹15.0L",0.7,"₹13,541",0.460,473,17.4,"₹1,250","₹1,555",1.24,"₹0.9L","mid"],
-  [23,"Hospital / Grey's Anatomy","Scripted Scene","Ex return hope",4,"₹14.8L",0.7,"₹12,579",0.344,1429,14.2,"₹1,755","₹2,116",1.21,"₹1.9L","sleep"],
-  [24,"Street Int. Dog Girl","Street Interview","Relationship anxiety",3,"₹11.6L",0.5,"₹19,093",0.223,null,9.4,"₹1,756","₹2,008",1.14,"₹4.7L","mid"],
-  [25,"Flight Seat","Scripted Scene","Cheating suspicion",2,"₹10.9L",0.5,"₹13,466",0.447,456,13.9,"₹1,833","₹2,073",1.13,"₹1.0L","mid"],
-  [26,"Old Witch / Crying Girl","Chat/Static","Missing ex",4,"₹10.6L",0.5,"₹24,554",0.231,null,11.6,"₹1,895","₹2,249",1.19,"₹3.5L","mid"],
-  [27,"Friends Pivot","Scripted Scene (Sitcom)","Cheating exposure",2,"₹9.6L",0.4,"₹7,466",0.522,326,22.1,"₹1,361","₹1,390",1.02,"₹1.0L","trap"],
-  [28,"Award Show","Celebrity/Show","Future love prediction",4,"₹8.6L",0.4,"₹16,585",0.351,599,10.2,"₹1,878","₹2,579",1.37,"₹1.1L","mid"],
-  [29,"Simple Yes/No","Phone UI Demo","Quick answer",2,"₹8.3L",0.4,"₹18,461",0.440,null,14.2,"₹1,260","₹1,323",1.05,"₹0.3L","weak"],
-  [30,"Courtroom Bald Psychic","Scripted Scene","Skeptic converted",6,"₹8.2L",0.4,"₹13,873",0.437,724,8.3,"₹2,308","₹3,614",1.57,"₹1.2L","gem"],
-  [31,"Gas Station","Scripted Scene","Cheating suspicion",1,"₹8.1L",0.4,"₹12,025",0.442,154,8.0,"₹841","₹890",1.06,"₹0.1L","weak"],
-  [32,"4th July","Scripted Scene","Ex return",2,"₹7.5L",0.3,"₹10,524",0.399,795,10.7,"₹1,584","₹1,957",1.24,"₹1.3L","mid"],
-  [33,"Laundry","Scripted Scene","Ex return",1,"₹7.4L",0.3,"₹11,622",0.398,null,17.4,"₹2,744","₹2,884",1.05,"₹1.3L","mid"],
-  [34,"Stop Overthinking","UGC Monologue","Anxiety/clarity",1,"₹7.4L",0.3,"₹11,342",0.307,null,17.9,"₹1,470","₹1,488",1.01,"₹0.4L","mid"],
-  [35,"Barry AT","Phone UI Demo","App curiosity",1,"₹6.8L",0.3,"₹16,630",0.187,470,13.0,"₹1,623","₹1,711",1.05,"₹1.0L","weak"],
-  [36,"Paulette UGC","UGC Monologue","Fresh heartbreak",2,"₹6.8L",0.3,"₹26,162",0.100,8625,15.1,"₹1,981","₹3,539",1.79,"₹1.6L","gem"],
-  [37,"Truth & Dare","Scripted Scene","Cheating discovery",2,"₹6.4L",0.3,"₹13,026",0.201,null,4.4,"₹1,704","₹1,851",1.09,"₹0.3L","mid"],
-  [38,"Both Your Chakras","Spiritual/Static","Energy/chakra reading",2,"₹6.0L",0.3,"₹16,719",0.370,null,0.7,"₹2,200","₹2,200",1.00,"₹0.0L","weak"],
-  [39,"Foreign Tarot Listen","Tarot/Static","Deserving truth",2,"₹5.9L",0.3,"₹19,638",0.321,null,8.9,"₹1,393","₹1,625",1.17,"₹0.3L","weak"],
-  [40,"Street Int. Lesbian Rain","Street Interview","LGBTQ+ relationship",3,"₹5.3L",0.2,"₹14,240",0.584,null,5.1,"₹1,056","₹1,056",1.00,"₹0.2L","weak"],
-  [41,"Ophthalmologist","Scripted Scene","Cheating/new love",2,"₹5.1L",0.2,"₹11,394",0.641,448,10.5,"₹1,020","₹1,039",1.02,"₹0.5L","trap"],
-  [42,"Movie Theatre","Scripted Scene","Ex return / reunion",3,"₹4.6L",0.2,"₹19,804",0.208,295,5.1,"₹1,894","₹2,217",1.17,"₹0.3L","mid"],
-  [43,"Tennis Court","Scripted Scene","Cheating suspicion",2,"₹4.4L",0.2,"₹17,620",0.253,null,8.6,"₹1,862","₹1,987",1.07,"₹0.3L","weak"],
-  [44,"Standup Eva / Comedy","Scripted Scene (Comedy)","Ex return",3,"₹4.2L",0.2,"₹26,530",0.287,373,4.1,"₹1,404","₹1,996",1.42,"₹0.1L","mid"],
-  [45,"Drive Thru","Scripted Scene","Ex return / reunion",7,"₹4.2L",0.2,"₹23,573",0.392,null,5.8,"₹1,431","₹1,752",1.22,"₹1.5L","mid"],
-  [46,"Stop the Wedding","Scripted Scene","Cheating at wedding",3,"₹4.0L",0.2,"₹14,187",0.519,353,6.5,"₹1,442","₹1,519",1.05,"₹0.3L","mid"],
-  [47,"Steve Harvey","Celebrity/Show","Cheating discovery",2,"₹3.9L",0.2,"₹18,748",0.266,286,10.1,"₹1,156","₹1,186",1.03,"₹0.3L","weak"],
-  [48,"Idea 106 / Profile Check","Phone UI Demo","Obsessive checking",1,"₹3.9L",0.2,"₹17,024",0.270,null,10.4,"₹1,569","₹1,569",1.00,"₹0.4L","weak"],
-  [49,"User Psychic Beach","UGC/Scripted","Cheating suspicion",1,"₹3.6L",0.2,"₹13,689",0.384,null,10.8,"₹1,613","₹2,603",1.61,"₹0.4L","mid"],
-  [50,"Diner / Doordash AI","Scripted Scene","Relationship reading",3,"₹3.4L",0.2,"₹18,788",0.365,null,7.4,"₹1,236","₹1,387",1.12,"₹0.3L","weak"],
-  [51,"American Idol","Celebrity/Show","Ex return proof",2,"₹3.3L",0.1,"₹19,522",0.434,null,10.3,"₹1,299","₹1,332",1.03,"₹0.4L","weak"],
-  [52,"Omegle","Scripted Scene","Cheating caught live",1,"₹3.3L",0.1,"₹13,647",0.372,128,6.2,"₹3,410","₹3,410",1.00,"₹0.3L","gem"],
-  [53,"Crowd Reel","Scripted Scene","Reunion hope",1,"₹3.1L",0.1,"₹22,021",0.400,null,6.4,"₹2,713","₹3,415",1.26,"₹0.2L","small"],
-  [54,"TL Recreation Proposal","Scripted Scene","Commitment/proposal",1,"₹2.5L",0.1,"₹9,763",0.287,null,2.8,"₹660","₹660",1.00,"₹0.0L","weak"],
-  [55,"Idea 112 Whoever","Scripted Scene","Relationship clarity",2,"₹2.5L",0.1,"₹31,049",0.248,null,14.1,"₹2,026","₹2,140",1.06,"₹1.1L","mid"],
-  [56,"Subway / Peeking","Scripted Scene","Ex return hope",2,"₹2.4L",0.1,"₹18,562",0.338,null,8.8,"₹1,144","₹1,207",1.05,"₹0.1L","weak"],
-  [57,"Whatsapp Chat Static","Chat/Static","Commitment uncertainty",1,"₹2.3L",0.1,"₹20,989",0.227,null,10.6,"₹2,436","₹2,575",1.06,"₹1.5L","mid"],
-  [58,"Street Int. Burj Khalifa","Street Interview","Cheating fear",1,"₹2.2L",0.1,"₹20,366",0.223,null,10.6,"₹2,381","₹3,103",1.30,"₹0.9L","small"],
-  [59,"Car Lift","Scripted Scene","Relationship reading",4,"₹2.0L",0.1,"₹21,683",0.460,null,8.5,"₹1,187","₹1,359",1.15,"₹0.3L","weak"],
-  [60,"Wedding Dress","Scripted Scene","Betrayal discovery",1,"₹1.9L",0.1,"₹13,889",0.388,null,17.1,"₹2,590","₹2,590",1.00,"₹0.9L","small"],
-  [61,"Guess Who Texted / Told Her","Scripted Scene","Ex texted - proof",2,"₹1.9L",0.1,"₹21,516",0.212,null,11.5,"₹1,819","₹2,784",1.53,"₹2.6L","gem"],
-  [62,"Street Int. Pride Parade","Street Interview","LGBTQ+ relationship",2,"₹1.9L",0.1,"₹11,696",0.356,null,17.0,"₹2,212","₹2,958",1.34,"₹1.5L","small"],
-  [63,"Air Hostess","Scripted Scene","Ex return hope",1,"₹1.9L",0.1,"₹15,444",0.400,131,6.1,"₹1,980","₹1,980",1.00,"₹0.2L","flat"],
-  [64,"Tonight Show / Joe Rogan","Celebrity/Show","Skeptic converted",1,"₹1.7L",0.1,"₹34,898",0.381,null,5.4,"₹2,468","₹2,468",1.00,"₹0.6L","small"],
-  [65,"Mind vs Heart Debate","Scripted Scene","Decision making",2,"₹1.6L",0.1,"₹40,612",0.251,null,2.3,"₹1,256","₹1,344",1.07,"₹0.1L","weak"],
-  [66,"Paparazzi AI","Scripted Scene","Celebrity reading",3,"₹1.5L",0.1,"₹21,914",0.372,null,2.9,"₹880","₹880",1.00,"₹0.0L","weak"],
-  [67,"FIFA","Scripted Scene","Ex return (blocked)",2,"₹1.5L",0.1,"₹21,546",0.458,null,5.4,"₹807","₹807",1.00,"₹0.0L","weak"],
-  [68,"Gaslighting AMA","Scripted Scene","Gaslighting / clarity",1,"₹1.3L",0.1,"₹44,608",0.350,null,13.5,"₹3,975","₹4,327",1.09,"₹0.6L","small"],
-  [69,"Mall Foodcourt","Scripted Scene","Cheating suspicion",1,"₹1.3L",0.1,"₹13,164",0.334,371,2.3,"₹1,467","₹1,467",1.00,"₹0.0L","weak"],
-  [70,"Street Int. Basketball","Street Interview","Cheating fear",1,"₹1.2L",0.1,"₹23,972",0.141,null,11.5,"₹1,677","₹2,076",1.24,"₹0.5L","small"],
-  [71,"Situationship UGC","UGC Monologue","Situationship clarity",1,"₹1.0L",0.0,"₹26,053",0.391,null,1.7,"₹440","₹440",1.00,"₹0.0L","weak"],
-  [72,"Farmer AI","Scripted Scene","Relationship reading",1,"₹1.0L",0.0,"₹33,799",0.387,null,1.8,"₹1,320","₹1,320",1.00,"₹0.0L","weak"],
-  [73,"Shark Tank","Celebrity/Show","Skeptic converted",1,"₹1.0L",0.0,"₹100,696",0.288,null,8.3,"₹1,571","₹1,571",1.00,"₹0.3L","weak"],
-  [74,"Mechanic","Scripted Scene","Ex return",2,"₹0.9L",0.0,"₹18,972",0.460,743,14.0,"₹1,505","₹1,680",1.12,"₹1.6L","small"],
-  [75,"Free Psychic Session","Direct CTA","Acquisition",1,"₹0.9L",0.0,"₹13,504",0.247,null,10.5,"₹1,188","₹1,188",1.00,"₹0.1L","weak"],
-  [76,"Video Call Kevin","Scripted Scene","Commitment uncertainty",1,"₹0.9L",0.0,"₹44,662",0.330,null,2.6,"₹2,053","₹3,373",1.64,"₹0.1L","small"],
-  [77,"Psychic Washroom","Scripted Scene","Breakup comfort",1,"₹0.8L",0.0,"₹27,235",0.202,145,9.0,"₹2,005","₹2,942",1.47,"₹0.3L","gem"],
-  [78,"Emily Matt Story","UGC Monologue","Betrayal discovery",1,"₹0.8L",0.0,"₹16,138",0.425,null,15.5,"₹1,971","₹1,971",1.00,"₹1.3L","small"],
-  [79,"2 Women at Bar","Scripted Scene","Cheating suspicion",1,"₹0.8L",0.0,"₹26,581",0.380,null,4.5,"₹733","₹733",1.00,"₹0.0L","weak"],
-  [80,"After Divorce","UGC Monologue","Post-divorce healing",1,"₹0.8L",0.0,"₹15,037",0.349,null,4.9,"₹1,018","₹1,018",1.00,"₹0.1L","weak"],
-  [81,"Conference Room","Scripted Scene","Cheating exposure",1,"₹0.7L",0.0,"₹36,401",0.441,null,7.5,"₹2,570","₹2,608",1.01,"₹0.6L","small"],
-  [82,"Obsession","Scripted Scene","Ex return obsession",1,"₹0.7L",0.0,"₹72,039",0.211,103,1.0,"₹1,320","₹1,320",1.00,"₹0.0L","weak"],
-  [83,"Eva Courtroom","Scripted Scene","Skeptic converted",1,"₹0.7L",0.0,"₹36,135",0.370,null,6.9,"₹807","₹807",1.00,"₹0.0L","weak"],
-  [84,"CCTV Psychic","Scripted Scene","Cheating caught",1,"₹0.7L",0.0,"—",0.185,null,1.4,"₹440","₹440",1.00,"₹0.0L","weak"],
-  [85,"Tattoo Artist","Scripted Scene","Ex return prediction",1,"₹0.6L",0.0,"₹64,128",0.435,193,4.7,"₹1,711","₹1,711",1.00,"₹0.2L","weak"],
-  [86,"She is One of His Exes","Scripted Scene","Cheating - named other",1,"₹0.6L",0.0,"₹29,907",0.298,null,3.6,"₹1,173","₹1,173",1.00,"₹0.0L","weak"],
-  [87,"Promotion / Babysitter","Scripted Scene","Betrayal discovery",1,"₹0.5L",0.0,"₹13,659",0.361,null,2.3,"₹660","₹660",1.00,"₹0.0L","weak"],
-  [88,"Raining News Report","Scripted Scene","Relationship reading",1,"₹0.5L",0.0,"₹50,574",0.363,null,2.5,"₹1,173","₹1,173",1.00,"₹0.0L","weak"],
-  [89,"Couple in Car","UGC/Scripted","Relationship testimony",1,"₹0.4L",0.0,"₹44,052",0.156,null,1.2,"₹880","₹880",1.00,"₹0.0L","weak"],
-  [90,"Blocked at Walmart","Scripted Scene","Ex blocked, return hope",1,"₹0.4L",0.0,"₹21,852",0.386,null,1.5,"₹440","₹440",1.00,"₹0.0L","weak"],
-  [91,"Zodiac Compatibility","Static/Info","Compatibility check",1,"₹0.4L",0.0,"₹21,392",0.250,null,1.8,"₹2,200","₹2,200",1.00,"₹0.0L","small"],
-  [92,"Video Tarot","Tarot/Static","Missing person",1,"₹0.4L",0.0,"—",0.253,null,2.4,"₹440","₹440",1.00,"₹0.0L","weak"],
-  [93,"Taxi Driver","Scripted Scene","Relationship reading",1,"₹0.3L",0.0,"₹34,368",0.265,null,4.8,"₹1,907","₹2,713",1.42,"₹0.1L","small"],
-  [94,"Dating Around AI","Scripted Scene","Dating clarity",1,"₹0.2L",0.0,"₹23,964",0.679,null,3.1,"₹770","₹770",1.00,"₹0.0L","weak"],
-  [95,"Street Int. Hollywood","Street Interview","Relationship anxiety",1,"₹0.2L",0.0,"₹23,212",0.213,null,8.2,"₹1,754","₹2,054",1.17,"₹0.3L","small"],
-  [96,"Bank Handshake","Scripted Scene","Relationship reading",1,"₹0.2L",0.0,"₹22,879",0.309,null,3.0,"₹1,210","₹1,540",1.27,"₹0.0L","weak"],
-  [97,"2 Friends AI","Scripted Scene","Relationship advice",1,"₹0.2L",0.0,"₹18,154",0.161,null,4.5,"₹1,446","₹1,949",1.35,"₹0.1L","small"],
-  [98,"Bindi Script","Scripted Scene","Relationship reading",2,"₹0.1L",0.0,"—",0.099,null,13.9,"₹1,928","₹2,572",1.33,"₹1.6L","small"],
-  [99,"Pickleball","Scripted Scene","Relationship reading",2,"₹0.1L",0.0,"₹3,782",0.147,null,5.8,"₹1,455","₹1,489",1.02,"₹0.2L","small"],
-  [100,"Love is Blind AI","Scripted Scene","Blind love / clarity",1,"₹0.0L",0.0,"—",0.222,null,1.4,"₹440","₹440",1.00,"₹0.0L","weak"],
-  [101,"Sam & Monica Prank","Street Interview","Cheating caught live",2,"₹2.0L",0.1,"—",0.320,3348,29.9,"₹2,143","₹3,120",1.46,"₹21.5L","gem"],
-  [102,"Gaslighting AMA","Scripted Scene","Gaslighting / clarity",1,"₹1.3L",0.1,"₹44,608",0.350,null,13.5,"₹3,975","₹4,327",1.09,"₹0.6L","small"]
-];
-
-// Remove duplicate Gaslighting (68 and 102 are same, keep 68)
-const data = rows.filter(r => r[0] !== 102);
-
-const signalMap = {
-  "gem": ["p-g","Hidden gem / revenue winner"],
-  "best": ["p-b","Best all-round performer"],
-  "good": ["p-g","Strong"],
-  "trap": ["p-r","Meta trap — low revenue"],
-  "mid": ["p-x","Mid / watch"],
-  "weak": ["p-r","Weak — kill or don't scale"],
-  "sleep": ["p-y","Sleeper — underinvested"],
-  "flat": ["p-y","High ARPU, flat LTV"],
-  "small": ["p-x","Small sample — directional"],
-};
-
-const cprGood = 11000, cprBad = 15000;
-const holdGood = 0.42, holdBad = 0.22;
-const arpu7Good = 2000, arpu7Bad = 1300;
-const ltvGood = 1.30, ltvBad = 1.05;
-const revGood = 10, revBad = 1;
-
-function cprClass(v){ if(!v||v==="—") return ""; const n=parseInt(v.replace(/[₹,]/g,"")); return n<cprGood?"g":n>cprBad?"b":""; }
-function holdClass(v){ return v>=holdGood?"g":v<=holdBad?"b":""; }
-function arpu7Class(v){ if(!v||v==="—") return ""; const n=parseInt(v.replace(/[₹,]/g,"")); return n>=arpu7Good?"g":n<arpu7Bad?"b":""; }
-function arpu30Class(v){ if(!v||v==="—") return ""; const n=parseInt(v.replace(/[₹,]/g,"")); return n>=2500?"g":n<1400?"b":""; }
-function ltvClass(v){ return v>=ltvGood?"g":v<=ltvBad?"b":""; }
-function revClass(v){ if(!v||v==="—") return ""; const n=parseFloat(v.replace(/[₹L]/g,"")); return n>=revGood?"g":n<revBad?"b":""; }
-function purchClass(v){ return v>=20?"g":v<8?"b":""; }
-
-let currentFilter = "all";
-let currentSearch = "";
-let sortCol = 5;
-let sortAsc = false;
-
-function buildTable(filtered){
-  const tbody = document.getElementById("tableBody");
-  tbody.innerHTML = "";
-  let rank = 0;
-  filtered.forEach((r,i) => {
-    rank++;
-    const [orig,name,cat,pain,ads,spend,pct,cpr,hold,installs,purchPct,arpu7,arpu30,ltv,rev,signal] = r;
-    const sigEntry = signalMap[signal]||["p-x","—"];
-    const installsStr = installs ? installs.toLocaleString() : "—";
-    const tr = document.createElement("tr");
-    tr.setAttribute("data-cat", cat);
-    tr.setAttribute("data-name", name.toLowerCase());
-    tr.setAttribute("data-pain", pain.toLowerCase());
-    tr.innerHTML = `
-      <td class="rk">${rank}</td>
-      <td class="name" title="${name}">${name}</td>
-      <td class="cat" title="${cat}">${cat}</td>
-      <td class="pain" title="${pain}">${pain}</td>
-      <td class="r">${ads}</td>
-      <td class="r"><b>${spend}</b></td>
-      <td class="r">${pct.toFixed(1)}%</td>
-      <td class="r ${cprClass(cpr)}">${cpr}</td>
-      <td class="r ${holdClass(hold)}">${hold.toFixed(3)}</td>
-      <td class="r">${installsStr}</td>
-      <td class="r ${purchClass(purchPct)}">${purchPct ? purchPct.toFixed(1)+"%" : "—"}</td>
-      <td class="r ${arpu7Class(arpu7)}">${arpu7||"—"}</td>
-      <td class="r ${arpu30Class(arpu30)}">${arpu30||"—"}</td>
-      <td class="r ${ltvClass(ltv)}">${ltv ? ltv.toFixed(2)+"×" : "—"}</td>
-      <td class="r ${revClass(rev)}">${rev||"—"}</td>
-      <td><span class="pill ${sigEntry[0]}" title="${sigEntry[1]}">${sigEntry[1]}</span></td>
-    `;
-    tbody.appendChild(tr);
+document.querySelectorAll('.tab-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+    document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
   });
-  document.getElementById("countLabel").textContent = `Showing ${filtered.length} of ${data.length} concepts`;
-}
-
-function getFiltered(){
-  return data.filter(r => {
-    const [,name,cat,pain] = r;
-    const matchFilter = currentFilter==="all" ||
-      (currentFilter==="Street Interview" && cat.includes("Street")) ||
-      (currentFilter==="UGC" && (cat.includes("UGC")||cat.includes("Monologue"))) ||
-      (currentFilter==="Scripted Scene" && cat.includes("Scripted")) ||
-      (currentFilter==="Celebrity" && cat.includes("Celebrity")) ||
-      (currentFilter==="AI" && cat.includes("AI")) ||
-      (currentFilter==="Phone UI" && cat.includes("Phone")) ||
-      (currentFilter==="Chat" && (cat.includes("Chat")||cat.includes("Tarot")||cat.includes("Static")||cat.includes("Spiritual")));
-    const q = currentSearch.toLowerCase();
-    const matchSearch = !q || name.toLowerCase().includes(q) || cat.toLowerCase().includes(q) || pain.toLowerCase().includes(q);
-    return matchFilter && matchSearch;
-  });
-}
-
-function filterTable(){
-  currentSearch = document.getElementById("searchBox").value;
-  buildTable(getFiltered());
-}
-
-function setFilter(f, btn){
-  currentFilter = f;
-  document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
-  btn.classList.add("active");
-  buildTable(getFiltered());
-}
-
-let sortDir = {};
-function sortTable(col){
-  const filtered = getFiltered();
-  const prevDir = sortDir[col]||false;
-  sortDir = {};
-  sortDir[col] = !prevDir;
-  const asc = sortDir[col];
-  filtered.sort((a,b)=>{
-    let va = a[col], vb = b[col];
-    if(typeof va==="string"){ va=va.replace(/[₹,L×%]/g,""); vb=vb.replace(/[₹,L×%]/g,""); }
-    const na=parseFloat(va), nb=parseFloat(vb);
-    if(!isNaN(na)&&!isNaN(nb)) return asc?na-nb:nb-na;
-    return asc?(va>vb?1:-1):(va<vb?1:-1);
-  });
-  buildTable(filtered);
-  document.querySelectorAll("th").forEach((th,i)=>{ th.classList.toggle("sorted",i===col); });
-}
-
-buildTable(data);
+});
 </script>
 </body>
 </html>
